@@ -1,0 +1,3 @@
+## 2024-05-07 - Icon-only buttons lacking context
+**Learning:** React Native apps frequently utilize `Pressable` components wrapping purely decorative icon elements (like `Ionicons`). In this Expo application, common components like navigation back buttons lack both an `accessibilityRole="button"` and an `accessibilityLabel`, making them opaque or silently ignored by screen readers.
+**Action:** When working on navigation or icon-only buttons in React Native/Expo, always explicitly set `accessibilityRole="button"` and an appropriate `accessibilityLabel` directly on the `Pressable` wrapper.

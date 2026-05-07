@@ -225,7 +225,13 @@ export default function LoginScreen() {
   return (
     <View style={s.root}>
       {/* Back button */}
-      <Pressable onPress={() => router.back()} style={[s.backBtn, { top: insets.top + 14 }]} hitSlop={14}>
+      <Pressable
+        onPress={() => router.back()}
+        style={[s.backBtn, { top: insets.top + 14 }]}
+        hitSlop={14}
+        accessibilityRole="button"
+        accessibilityLabel="Go back"
+      >
         <Ionicons name="chevron-back" size={24} color="rgba(255,255,255,0.6)" />
       </Pressable>
 
@@ -389,13 +395,24 @@ export default function LoginScreen() {
                 </Pressable>
 
                 <View style={s.otpMeta}>
-                  <Pressable onPress={handleResend} disabled={cooldown > 0} hitSlop={10}>
+                  <Pressable
+                    onPress={handleResend}
+                    disabled={cooldown > 0}
+                    hitSlop={10}
+                    accessibilityRole="button"
+                    accessibilityLabel={cooldown > 0 ? `Resend code in ${cooldown} seconds` : 'Resend code'}
+                  >
                     <Text style={[s.resendText, cooldown > 0 && { color: 'rgba(255,255,255,0.22)' }]}>
                       {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
                     </Text>
                   </Pressable>
                   <Text style={{ color: 'rgba(255,255,255,0.2)' }}>·</Text>
-                  <Pressable onPress={goBack} hitSlop={10}>
+                  <Pressable
+                    onPress={goBack}
+                    hitSlop={10}
+                    accessibilityRole="button"
+                    accessibilityLabel="Change email address"
+                  >
                     <Text style={{ color: 'rgba(255,255,255,0.35)', fontSize: 13 }}>Change email</Text>
                   </Pressable>
                 </View>
@@ -415,11 +432,19 @@ export default function LoginScreen() {
 
             {/* Legal */}
             <View style={s.legalRow}>
-              <Pressable onPress={() => router.push('/privacy')} hitSlop={8}>
+              <Pressable
+                onPress={() => router.push('/privacy')}
+                hitSlop={8}
+                accessibilityRole="button"
+              >
                 <Text style={s.legalLink}>Privacy Policy</Text>
               </Pressable>
               <Text style={{ fontSize: 11, color: 'rgba(255,255,255,0.18)' }}>·</Text>
-              <Pressable onPress={() => router.push('/terms')} hitSlop={8}>
+              <Pressable
+                onPress={() => router.push('/terms')}
+                hitSlop={8}
+                accessibilityRole="button"
+              >
                 <Text style={s.legalLink}>Terms of Service</Text>
               </Pressable>
             </View>
