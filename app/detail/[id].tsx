@@ -48,7 +48,12 @@ export default function DetailScreen() {
     return (
         <View style={{ flex: 1, backgroundColor: BG }}>
             <View style={[s.header, { paddingTop: insets.top + 8 }]}>
-                <Pressable onPress={() => router.back()} hitSlop={12}>
+                <Pressable
+                    onPress={() => router.back()}
+                    hitSlop={12}
+                    accessibilityRole="button"
+                    accessibilityLabel="Go back"
+                >
                     <Ionicons name="chevron-back" size={24} color="rgba(255,255,255,0.6)" />
                 </Pressable>
                 <Text style={s.headerTitle} numberOfLines={1}>{item.name}</Text>

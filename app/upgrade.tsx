@@ -207,7 +207,13 @@ export default function UpgradeScreen() {
 
   return (
     <View style={[s.container, { paddingTop: insets.top }]}>
-      <Pressable onPress={() => router.back()} style={s.backBtn} hitSlop={12}>
+      <Pressable
+        onPress={() => router.back()}
+        style={s.backBtn}
+        hitSlop={12}
+        accessibilityRole="button"
+        accessibilityLabel="Go back"
+      >
         <Ionicons name="chevron-back" size={24} color="rgba(255,255,255,0.6)" />
       </Pressable>
 
